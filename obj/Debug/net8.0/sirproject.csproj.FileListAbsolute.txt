@@ -33,3 +33,4 @@
 /home/ivo/Documentos/sirproject/obj/Debug/net8.0/scopedcss/bundle/sirproject.styles.css
 /home/ivo/Documentos/sirproject/obj/Debug/net8.0/scopedcss/projectbundle/sirproject.bundle.scp.css
 /home/ivo/Documentos/sirproject/obj/Debug/net8.0/sirproject.csproj.Up2Date
+/home/ivo/Documentos/sirproject/obj/Debug/net8.0/sirproject.sourcelink.json

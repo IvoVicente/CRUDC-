@@ -1,25 +1,45 @@
 @model sirproject.Models.Pessoas
 
-<h2>Editar Pessoa</h2>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4 text-primary">@(Model?.PessoaId > 0 ? "Editar Registro" : "Novo Cadastro")</h2>
+                    
+                    <form asp-action="@(Model?.PessoaId > 0 ? "Edit" : "Create")">
+                        @if(Model?.PessoaId > 0) {
+                            <input type="hidden" asp-for="PessoaId" />
+                        }
 
-<form asp-action="Edit">
-    <input type="hidden" asp-for="PessoaId" />
+                        <div class="form-floating mb-3">
+                            <input asp-for="Nome" class="form-control" placeholder="Nome Completo" />
+                            <label asp-for="Nome">Nome Completo</label>
+                            <span asp-validation-for="Nome" class="text-danger small"></span>
+                        </div>
 
-    <div class="form-group mb-3">
-        <label>Nome</label>
-        <input asp-for="Nome" class="form-control" />
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Idade" type="number" class="form-control" placeholder="Idade" />
+                                    <label asp-for="Idade">Idade</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Peso" class="form-control" placeholder="Peso" />
+                                    <label asp-for="Peso">Peso (kg)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">Salvar Dados</button>
+                            <a asp-action="Index" class="btn btn-link text-muted">Voltar para a lista</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div class="form-group mb-3">
-        <label>Idade</label>
-        <input asp-for="Idade" class="form-control" />
-    </div>
-
-    <div class="form-group mb-3">
-        <label>Peso</label>
-        <input asp-for="Peso" class="form-control" />
-    </div>
-
-    <button type="submit" class="btn btn-success">Atualizar</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
-</form>
+</div>
